@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doces da Cris - Doces, Massas e Bebidas</title>
+    <style>
+        /* Reset e Estilos Globais */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        body {
+            background-color: #fff9f9;
+            color: #5a2d3e;
+        }
+        
+        /* Cabeçalho */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            background-color: #fff;
+            box-shadow: 0 2px 15px rgba(210, 105, 140, 0.1);
+            position: relative;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .logo img {
+            height: 70px;
+        }
+        .logo-text {
+            font-size: 24px;
+            font-weight: bold;
+            color: #d2698a;
+        }
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        nav li a {
+            margin-left: 30px;
+            text-decoration: none;
+            color: #5a2d3e;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        nav li a:hover {
+            color: #d2698a;
+        }
+        .menu-mobile {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        
+        /* Carrinho */
+        .carrinho-container {
+            position: relative;
+        }
+        .carrinho-btn {
+            background: #d2698a;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-weight: bold;
+        }
+        .carrinho {
+            position: absolute;
+            right: 0;
+            top: 50px;
+            background: white;
+            width: 300px;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            z-index: 100;
+            display: none;
+        }
+        .carrinho h3 {
+            margin-bottom: 10px;
+            color: #5a2d3e;
+        }
+        #carrinho-items {
+            max-height: 300px;
+            overflow-y: auto;
+            margin-bottom: 15px;
+        }
+        .carrinho-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .carrinho-total {
+            font-size: 18px;
+            padding: 10px 0;
+            border-top: 1px solid #eee;
+            margin-top: 10px;
+        }
+        .btn-finalizar, .btn-limpar {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .btn-finalizar {
+            background: #d2698a;
+            color: white;
+        }
+        .btn-limpar {
+            background: #f0f0f0;
+        }
+        
+        /* Banner Principal */
+        .banner {
+            height: 500px;
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), 
+                        url('https://images.unsplash.com/photo-1578985545062-69928b1d9587?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxleHBsb3JlLWZlZWR8NHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1350&q=80') center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+        }
+        .banner h1 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        .banner p {
+            font-size: 1.4rem;
+            max-width: 600px;
+        }
+        
+        /* Sobre */
+        .sobre {
+            padding: 60px 5%;
+            text-align: center;
+            background-color: #fff;
+        }
+        .sobre h2 {
+            margin-bottom: 25px;
+            color: #5a2d3e;
+            font-size: 2.2rem;
+        }
+        .sobre p {
+            max-width: 800px;
+            margin: 0 auto 25px;
+            line-height: 1.6;
+            font-size: 1.1rem;
+        }
+        
+        /* Categorias de Produtos */
+        .categoria-produtos {
+            margin-bottom: 60px;
+        }
+        .categoria-titulo {
+            text-align: center;
+            margin: 40px 0 30px;
+            font-size: 2rem;
+            color: #5a2d3e;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        .categoria-titulo::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background-color: #d2698a;
+        }
+        .produtos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            padding: 0 5%;
+        }
+        .item {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        .produto-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+        .item h3 {
+            padding: 18px 15px 8px;
+            font-size: 1.2rem;
+            color: #5a2d3e;
+        }
+        .descricao {
+            padding: 0 15px;
+            color: #777;
+            font-size: 0.95rem;
+            min-height: 40px;
+        }
+        .preco {
+            padding: 12px 15px;
+            font-weight: bold;
+            color: #d2698a;
+            font-size: 1.3rem;
+        }
+        .quantidade-controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 12px 0;
+        }
+        .btn-quantidade {
+            background: #f4a4c1;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            color: white;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: background 0.3s;
+        }
+        .btn-quantidade:hover {
+            background: #d2698a;
+        }
+        .btn-comprar {
+            width: 90%;
+            margin: 10px 5% 20px;
+            padding: 12px;
+            background: #d2698a;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+        .btn-comprar:hover {
+            background: #b35775;
+        }
+        
+        /* Rodapé */
+        footer {
+            text-align: center;
+            padding: 40px 30px;
+            background-color: #5a2d3e;
+            color: white;
+        }
+        .whatsapp-btn {
+            display: inline-block;
+            background: #25D366;
+            color: white;
+            padding: 16px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-bottom: 25px;
+            transition: transform 0.3s, background 0.3s;
+            font-size: 1.1rem;
+        }
+        .whatsapp-btn:hover {
+            transform: scale(1.05);
+            background: #128C7E;
+        }
+        .footer-text {
+            margin-top: 15px;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsivo */
+        @media (max-width: 768px) {
+            header {
+                padding: 15px;
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+            .logo {
+                order: 1;
+            }
+            .carrinho-container {
+                order: 2;
+                margin-left: auto;
+            }
+            nav {
+                order: 3;
+                width: 100%;
+            }
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+                z-index: 99;
+            }
+            nav ul.active {
+                display: flex;
+            }
+            nav li a {
+                margin: 12px 0;
+                display: block;
+            }
+            .menu-mobile {
+                display: block;
+                order: 2;
+            }
+            .banner {
+                height: 400px;
+            }
+            .banner h1 {
+                font-size: 2.2rem;
+            }
+            .banner p {
+                font-size: 1.1rem;
+            }
+            .logo img {
+                height: 60px;
+            }
+            .produtos-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cGF0aCBmaWxsPSIjZDI2OThhIiBkPSJNNDQ4IDI1NkMwIDM5My4xIDExOC45IDUxMiAyNTYgNTEyczI1Ni0xMTguOSAyNTYtMjU2UzM5My4xIDAgMjU2IDAgMCAxMTguOSAwIDI1NnptMzA0LjIgNDguM0MzOTQuNiAxNTMuOCAzMjkuNCA5NiAyNTYgOTZjLTczLjQgMC0xMzguNiA1Ny44LTE0OC4yIDEyOC4zQzQ3LjkgMTY5LjcgMCAyMDguMSAwIDI1NmMwIDQ3LjkgNDcuOSA4NyA5OS4zIDkzLjVDMTEyLjMgMzgwLjQgMTc5LjUgNDE2IDI1NiA0MTZjNzYuNSAwIDE0My43LTM1LjYgMTU2LjctODYuNUM0NjQuMSAzNDMgNTEyIDMwMy45IDUxMiAyNTZjMC00Ny45LTQ3LjktODYuMy05OS44LTkxLjd6TTI1NiAzMjBjLTM1LjMgMC02NC0yOC43LTY0LTY0czI4LjctNjQgNjQtNjQgNjQgMjguNyA2NCA2NC0yOC43IDY0LTY0IDY0eiIvPjwvc3ZnPg==" alt="Doces da Cris">
+            <div class="logo-text">Doces da Cris</div>
+        </div>
+        
+        <nav>
+            <ul class="menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#doces">Doces</a></li>
+                <li><a href="#massas">Massas</a></li>
+                <li><a href="#bebidas">Bebidas</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+            <div class="menu-mobile">☰</div>
+        </nav>
+        
+        <!-- Carrinho -->
+        <div class="carrinho-container">
+            <button class="carrinho-btn">
+                🛒 Carrinho (<span id="carrinho-count">0</span>)
+            </button>
+            <div id="carrinho" class="carrinho">
+                <h3>Seu Carrinho</h3>
+                <div id="carrinho-items"></div>
+                <div class="carrinho-total">
+                    <strong>Total: R$ <span id="total">0,00</span></strong>
+                </div>
+                <button class="btn-finalizar">Finalizar Pedido</button>
+                <button class="btn-limpar">Limpar Carrinho</button>
+            </div>
+        </div>
+    </header>
+    
+    <section id="home" class="banner">
+        <h1>Doces que derretem no coração!</h1>
+        <p>Doces, Massas Italianas e Bebidas - Tudo Gourmet</p>
+    </section>
+    
+    <section id="sobre" class="sobre">
+        <h2>Sobre a Doces da Cris</h2>
+        <p>Há mais de 5 anos encantando paladares com nossos produtos artesanais. Tudo feito com ingredientes selecionados e muito amor!</p>
+        <p>Oferecemos doces gourmet, massas italianas tradicionais e bebidas especiais para complementar sua experiência gastronômica.</p>
+    </section>
+
+    <!-- Seção de Doces -->
+    <section id="doces" class="produtos">
+        <div class="categoria-produtos">
+            <h2 class="categoria-titulo">Nossos Doces</h2>
+            <div class="produtos-grid">
+                <div class="item" data-produto="Bolo no Pote" data-preco="20.00">
+                    <img src="https://images.unsplash.com/photo-1571115177098-24ec42ed204d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxleHBsb3JlLWZlZWR8MTB8fHxlbnwwfHx8fHw%3D&auto=format&fit=crop&w=800&q=80" alt="Bolo no Pote" class="produto-img">
+                    <h3>Bolo no Pote</h3>
+                    <p class="descricao">Delicioso bolo em camadas no pote - diversos sabores</p>
+                    <p class="preco">R$ 20,00</p>
+                    <div class="quantidade-controls">
+                        <button class="btn-quantidade">-</button>
+                        <span class="quantidade">1</span>
+                        <button class="btn-quantidade">+</button>
+                    </div>
+                    <button class="btn-comprar">Adicionar ao Carrinho</button>
+                </div>
+                
+                <div class="item" data-produto="Brigadeiro Gourmet (4 unid.)" data-preco="15.00">
+                    <img src="imagem/2.phy_.jpg">
+                    <h3>Brigadeiro Gourmet (4 unid.)</h3>
+                    <p class="descricao">Tradicional brigadeiro com chocolate belga</p>
+                    <p class="preco">R$ 15,00</p>
+                    <div class="quantidade-controls">
+                        <button class="btn-quantidade">-</button>
+                        <span class="quantidade">1</span>
+                        <button class="btn-quantidade">+</button>
+                    </div>
+                    <button class="btn-comprar">Adicionar ao Carrinho</button>
+                </div>
+                
+                
+                
+                <div class="item" data-produto="Pudim" data-preco="15.00">
+                    <img src="https://images.unsplash.com/photo-1562440499-64c9a111f713?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxleHBsb3JlLWZlZWR8MTl8fHxlbnwwfHx8fHw%3D&auto=format&fit=crop&w=800&q=80" alt="Pudim" class="produto-img">
+                    <h3>Pudim</h3>
+                    <p class="descricao">Tradicional pudim de leite condensado</p>
+                    <p class="preco">R$ 15,00</p>
+                    <div class="quantidade-controls">
+                        <button class="btn-quantidade">-</button>
+                        <span class="quantidade">1</span>
+                        <button class="btn-quantidade">+</button>
+                    </div>
+                    <button class="btn-comprar">Adicionar ao Carrinho</button>
+                </div>
+                
+                
+                
+                <div class="item" data-produto="Mousse em Taça (150ml)" data-preco="15.00">
+                    <img src="https://images.unsplash.com/photo-1571115177098-24ec42ed204d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxleHBsb3JlLWZlZWR8MTB8fHxlbnwwfHx8fHw%3D&auto=format&fit=crop&w=800&q=80" alt="Mousse em Taça" class="produto-img">
+                    <h3>Mousse em Taça (150ml)</h3>
+                    <p class="descricao">Diversos sabores: chocolate, maracujá, morango</p>
+                    <p class="preco">R$ 15,00</p>
+                    <div class="quantidade-controls">
+                        <button class="btn-quantidade">-</button>
+                        <span class="quantidade">1</span>
+                        <button class="btn-quantidade">+</button>
+                    </div>
+                    <button class="btn-comprar">Adicionar ao Carrinho</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de Massas Italianas -->
+    <section id="massas" class="produtos" style="background-color: #fff;">
+        <div class="categoria-produtos">
+            <h2 class="categoria-titulo">Massas Italianas</h2>
+            <div class="produtos-grid">
+                <div class="item" data-produto="Lasanha Bolonhesa" data-preco="35.00">
+                    <img src="https://images.unsplash.com/photo-1574894709920-11b28e7367e3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=870&q=80" alt="Lasanha Bolonhesa" class="produto-img">
+                    <h3>Lasanha Bolonhesa</h3>
+                    <p class="descricao">Molho de carne artesanal com massa fresca</p>
+                    <p class="preco">R$ 35,00</p>
+                    <div class="quantidade-controls">
+                        <button class="btn-quantidade">-</button>
+                        <span class="quantidade">1</span>
+                        <button class="btn-quantidade">+</button>
+                    </div>
+                    <button class="btn-comprar">Adicionar ao Carrinho</button>
+                </div>
+                
+                <div class="item" data-produto="Ravioli de Queijo" data-preco="28.00">
+                    <img src="https://images.unsplash.com/photo-1591798454113-023d7379221f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=870&q=80" alt="Ravioli de Queijo" class="produto-img">
+                    <h3>Ravioli de Queijo</h3>
+                    <p class="descricao">Recheio de ricota e mussarela</p>
+                    <p class="preco">R$ 28,00</p>
+                    <div class="quantidade-controls">
+                        <button class="btn-quantidade">-</button>
+                        <span class="quantidade">1</span>
+                        <button class="btn-quantidade">+</button>
+                    </div>
+                    <button class="btn-comprar">Adicionar ao Carrinho</button>
+                </div>
+                
+                <div class="item" data-produto="Spaghetti Carbonara" data-preco="32.00">
+                    <img src="https://images.unsplash.com/photo-1611270632007-c6c5d97a0a8c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=870&q=80" alt="Spaghetti Carbonara" class="produto-img">
+                    <h3>Spaghetti Carbonara</h3>
+                    <p class="descricao">Massa fresca com molho cremoso</p>
+                    <p class="preco">R$ 32,00</p>
+                    <div class="quantidade-controls">
+                        <button class="btn-quantidade">-</button>
+                        <span class="quantidade">1</span>
+                        <button class="btn-quantidade">+</button>
+                    </div>
+                    <button class="btn-comprar">Adicionar ao Carrinho</button>
+                </div>
+                
+                <div class="item" data-produto="Penne ao Molho Pesto" data-preco="30.00">
+                    <img src="https://images.unsplash.com/photo-1555949258-eb67b1ef0ceb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=870&q=80" alt="Penne ao Molho Pesto" class="produto-img">
+                    <h3>Penne ao Molho Pesto</h3>
+                    <p class="descricao">Manjericão fresco e pinoli</p>
+                    <p class="preco">R$ 30,00</p>
+                    <div class="quantidade-controls">
+                        <button class="btn-quantidade">-</button>
+                        <span class="quantidade">1</span>
+                        <button class="btn-quantidade">+</button>
+                    </div>
+                    <button class="btn-comprar">Adicionar ao Carrinho</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de Bebidas -->
+    <section id="bebidas" class="produtos" style="background-color: #fff9f9;">
+        <div class="categoria-produtos">
+            <h2 class="categoria-titulo">Bebidas</h2>
+            <div class="produtos-grid">
+                <div class="item" data-produto="Suco Natural (500ml)" data-preco="12.00">
+                    <img src="https://images.unsplash.com/photo-1603569283847-aa295f0d016a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=870&q=80" alt="Suco Natural" class="produto-img">
+                    <h3>Suco Natural (500ml)</h3>
+                    <p class="descricao">Laranja, abacaxi ou manga</p>
+                    <p class="preco">R$ 12,00</p>
+                    <div class="quantidade-controls">
+                        <button class="btn-quantidade">-</button>
+                        <span class="quantidade">1</span>
+                        <button class="btn-quantidade">+</button>
+                    </div>
+                    <button class="btn-comprar">Adicionar ao Carrinho</button>
+                </div>
+                
+                <div class="item" data-produto="Água Mineral (500ml)" data-preco="5.00">
+                    <img src="https://images.unsplash.com/photo-1561047029-3000c68339ca?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=870&q=80" alt="Água Mineral" class="produto-img">
+                    <h3>Água Mineral (500ml)</h3>
+                    <p class="descricao">Com ou sem gás</p>
+                    <p class="preco">R$ 5,00</p>
+                    <div class="quantidade-controls">
+                        <button class="btn-quantidade">-</button>
+                        <span class="quantidade">1</span>
+                        <button class="btn-quantidade">+</button>
+                    </div>
+                    <button class="btn-comprar">Adicionar ao Carrinho</button>
+                </div>
+                
+                <div class="item" data-produto="Refrigerante (Lata)" data-preco="7.00">
+                    <img src="https://images.unsplash.com/photo-1624552184280-9e9631bbeee9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=870&q=80" alt="Refrigerante" class="produto-img">
+                    <h3>Refrigerante (Lata)</h3>
+                    <p class="descricao">Coca-Cola, Guaraná ou Fanta</p>
+                    <p class="preco">R$ 7,00</p>
+                    <div class="quantidade-controls">
+                        <button class="btn-quantidade">-</button>
+                        <span class="quantidade">1</span>
+                        <button class="btn-quantidade">+</button>
+                    </div>
+                    <button class="btn-comprar">Adicionar ao Carrinho</button>
+                </div>
+                
+                <div class="item" data-produto="Vinho Tinto (750ml)" data-preco="45.00">
+                    <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=870&q=80" alt="Vinho Tinto" class="produto-img">
+                    <h3>Vinho Tinto (750ml)</h3>
+                    <p class="descricao">Suave ou seco</p>
+                    <p class="preco">R$ 45,00</p>
+                    <div class="quantidade-controls">
+                        <button class="btn-quantidade">-</button>
+                        <span class="quantidade">1</span>
+                        <button class="btn-quantidade">+</button>
+                    </div>
+                    <button class="btn-comprar">Adicionar ao Carrinho</button>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <footer id="contato">
+        <a href="https://wa.me/5519999612252" class="whatsapp-btn">
+            📱 Pedir pelo WhatsApp
+        </a>
+        <p>Entrega em toda a região | Formas de pagamento: PIX, cartão e dinheiro</p>
+        <p class="footer-text">&copy; 2024 Doces da Cris - Todos os direitos reservados</p>
+    </footer>
+
+    <script>
+        // Carrinho de Compras
+        let carrinho = [];
+        
+        // Elementos do DOM
+        const carrinhoBtn = document.querySelector('.carrinho-btn');
+        const carrinhoDropdown = document.getElementById('carrinho');
+        const carrinhoItems = document.getElementById('carrinho-items');
+        const carrinhoCount = document.getElementById('carrinho-count');
+        const carrinhoTotal = document.getElementById('total');
+        const btnFinalizar = document.querySelector('.btn-finalizar');
+        const btnLimpar = document.querySelector('.btn-limpar');
+        
+        // Toggle do Carrinho
+        carrinhoBtn.addEventListener('click', () => {
+            carrinhoDropdown.style.display = carrinhoDropdown.style.display === 'block' ? 'none' : 'block';
+        });
+        
+        // Fechar carrinho ao clicar fora
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.carrinho-container') && !e.target.closest('.carrinho-btn')) {
+                carrinhoDropdown.style.display = 'none';
+            }
+        });
+        
+        // Menu Mobile
+        document.querySelector('.menu-mobile').addEventListener('click', () => {
+            document.querySelector('.menu').classList.toggle('active');
+        });
+        
+        // Controles de Quantidade
+        document.querySelectorAll('.btn-quantidade').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const controls = this.parentElement;
+                const quantidadeSpan = controls.querySelector('.quantidade');
+                let quantidade = parseInt(quantidadeSpan.textContent);
+                
+                if (this.textContent === '+' && quantidade < 10) {
+                    quantidade++;
+                } else if (this.textContent === '-' && quantidade > 1) {
+                    quantidade--;
+                }
+                
+                quantidadeSpan.textContent = quantidade;
+            });
+        });
+        
+        // Adicionar ao Carrinho
+        document.querySelectorAll('.btn-comprar').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const item = this.closest('.item');
+                const produto = item.getAttribute('data-produto');
+                const preco = parseFloat(item.getAttribute('data-preco'));
+                const quantidade = parseInt(item.querySelector('.quantidade').textContent);
+                
+                // Verifica se o item já está no carrinho
+                const itemIndex = carrinho.findIndex(item => item.produto === produto);
+                
+                if (itemIndex >= 0) {
+                    // Atualiza quantidade se já existir
+                    carrinho[itemIndex].quantidade += quantidade;
+                } else {
+                    // Adiciona novo item
+                    carrinho.push({
+                        produto,
+                        preco,
+                        quantidade
+                    });
+                }
+                
+                atualizarCarrinho();
+                item.querySelector('.quantidade').textContent = '1'; // Reseta a quantidade
+                
+                // Feedback visual
+                this.textContent = '✔️ Adicionado';
+                setTimeout(() => {
+                    this.textContent = 'Adicionar ao Carrinho';
+                }, 1000);
+                
+                // Mostra o carrinho
+                carrinhoDropdown.style.display = 'block';
+            });
+        });
+        
+        // Limpar Carrinho
+        btnLimpar.addEventListener('click', () => {
+            carrinho = [];
+            atualizarCarrinho();
+            carrinhoDropdown.style.display = 'none';
+        });
+        
+        // Finalizar Pedido (WhatsApp)
+        btnFinalizar.addEventListener('click', () => {
+            if (carrinho.length === 0) {
+                alert('Seu carrinho está vazio!');
+                return;
+            }
+            
+            let mensagem = 'Olá Doces da Cris! Gostaria de fazer um pedido:\n\n';
+            carrinho.forEach(item => {
+                mensagem += `✔ ${item.produto} - ${item.quantidade}x - R$ ${(item.preco * item.quantidade).toFixed(2)}\n`;
+            });
+            
+            mensagem += `\n*Total: R$ ${calcularTotal().toFixed(2)}*`;
+            mensagem += `\n\nMeu endereço para entrega é:`;
+            
+            const whatsappUrl = `https://wa.me/5519999612252?text=${encodeURIComponent(mensagem)}`;
+            window.open(whatsappUrl, '_blank');
+        });
+        
+        // Funções auxiliares
+        function atualizarCarrinho() {
+            carrinhoItems.innerHTML = '';
+            
+            if (carrinho.length === 0) {
+                carrinhoItems.innerHTML = '<p style="padding: 10px; text-align: center;">Carrinho vazio</p>';
+            } else {
+                carrinho.forEach(item => {
+                    const div = document.createElement('div');
+                    div.className = 'carrinho-item';
+                    div.innerHTML = `
+                        <span>${item.quantidade}x ${item.produto}</span>
+                        <span>R$ ${(item.preco * item.quantidade).toFixed(2)}</span>
+                    `;
+                    carrinhoItems.appendChild(div);
+                });
+            }
+            
+            carrinhoCount.textContent = carrinho.reduce((total, item) => total + item.quantidade, 0);
+            carrinhoTotal.textContent = calcularTotal().toFixed(2);
+        }
+        
+        function calcularTotal() {
+            return carrinho.reduce((total, item) => total + (item.preco * item.quantidade), 0);
+        }
+    </script>
+</body>
+</html>

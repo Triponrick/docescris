@@ -1,0 +1,16 @@
+node_modules/
+venv/
+.venv/
+env/
+__pycache__/
+*.pyc
+.env
+*.zip
+*.rar
+*.7z
+dist/
+build/
+.next/
+*.sqlite3-journal
+.DS_Store
+Thumbs.db
